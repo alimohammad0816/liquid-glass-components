@@ -4,6 +4,16 @@ All notable changes to this project are documented in this file. The format foll
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-14
+
+### Added
+
+- `liquid-glass-components/dom`: `glassRoot`, `glass` and `glassAll` apply the same glass (refraction, continuous corners, shared light, rim and sheen) to existing elements, without React or `motion`
+
+### Changed
+
+- `react`, `react-dom` and `motion` are optional peer dependencies; the React entry still needs them
+
 ## [1.0.1] - 2026-10-01
 
 ### Fixed

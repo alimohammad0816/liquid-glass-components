@@ -152,6 +152,23 @@ Items inside `GlassMerge` do not draw glass. The group draws one shared layer be
 
 `bleed` widens an item's shape on both sides so adjacent items form one continuous capsule instead of a row of circles. Items can be moved with `motion` springs or transforms; the shape follows. Rotation and diagonal stretching are not reflected in the merged outline.
 
+## Without React
+
+`liquid-glass-components/dom` applies the same material to elements that already exist, with no React or `motion`: static pages, Astro or Svelte markup, or captions over a canvas. `glassRoot` plays the part of `GlassProvider` and `glass` the part of `LiquidGlass`.
+
+```ts
+import { glassRoot, glass, glassAll } from "liquid-glass-components/dom";
+import "liquid-glass-components/styles.css";
+
+const root = glassRoot(document.body, { preset: "clear", mode: "dark", accent: "#f2b233" });
+glass(document.querySelector<HTMLElement>("#start")!, { radius: "pill", interactive: true });
+glassAll(".caption", { radius: 20, material: "regular" });
+
+root.update({ mode: "light" }); // every surface under the root is redrawn
+```
+
+`glass()` takes the options of `LiquidGlass` that are not animation props (`radius`, `bezel`, `strength`, `magnify`, `interactive`, `tint`, `elevation`, `blur`, `lit`, `material`, `corners`) and returns `{ update, refresh, destroy }`. Size changes are followed with a `ResizeObserver`. The refraction filters live in one hidden `<svg>` per root, not inside the surfaces, so a surface's content can be replaced freely. Press feedback is the brightened rim (`--lg-lift`) and a `data-pressed` attribute; there are no springs. `react`, `react-dom` and `motion` are optional peer dependencies, needed only by the React entry.
+
 ## Settings
 
 Settings are passed to `GlassProvider`, either as a `preset` or as individual overrides.

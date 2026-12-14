@@ -1,7 +1,7 @@
 {
   "name": "liquid-glass-components",
-  "version": "1.0.1",
-  "description": "Liquid glass UI components for React: edge refraction, dynamic specular light, spring physics and metaball merging.",
+  "version": "1.1.0",
+  "description": "Liquid glass UI components for React, and for any DOM without it: edge refraction, dynamic specular light, spring physics and metaball merging.",
   "keywords": [
     "react",
     "liquid-glass",
@@ -10,7 +10,8 @@
     "refraction",
     "backdrop-filter",
     "motion",
-    "typescript"
+    "typescript",
+    "vanilla-js"
   ],
   "homepage": "https://github.com/alimohammad0816/liquid-glass-components#readme",
   "bugs": {
@@ -38,6 +39,16 @@
       "require": {
         "types": "./dist/index.d.cts",
         "default": "./dist/index.cjs"
+      }
+    },
+    "./dom": {
+      "import": {
+        "types": "./dist/dom.d.ts",
+        "default": "./dist/dom.js"
+      },
+      "require": {
+        "types": "./dist/dom.d.cts",
+        "default": "./dist/dom.cjs"
       }
     },
     "./styles.css": {
@@ -93,5 +104,16 @@
     "typescript-eslint": "^8.71.0",
     "vite": "^8.3.1",
     "vitest": "^5.0.3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "motion": {
+      "optional": true
+    }
   }
 }
